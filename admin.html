@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard | ATITHI</title>
+<link rel="icon" href="/img/favicon.jpg" type="image/jpeg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img src="/img/logo.jpg" alt="ATITHI">
+      <span>ATITHI</span>
+    </div>
+    <div class="menu-label">Menu</div>
+    <div class="sidebar-link active"><span class="icon">📊</span> Dashboard</div>
+    <div class="sidebar-link" id="goRegister"><span class="icon">📝</span> Add Student</div>
+    <div class="sidebar-link" id="goBulk"><span class="icon">📥</span> Bulk Upload</div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="search-box">🔍 <span>Search students...</span></div>
+      <div class="topbar-right">
+        <div class="user-meta">
+          <strong id="userNameLabel">Admin</strong>
+          <span>Administrator</span>
+        </div>
+        <div class="avatar" id="userAvatar">A</div>
+        <button id="logoutBtn" class="link-btn">Logout</button>
+      </div>
+    </header>
+
+    <main class="admin-wrap">
+      <div class="section-title">
+        <h2>Student Overview</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Students</div>
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-sub">All registered records</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Locations</div>
+          <div class="stat-value" id="statLocations">2</div>
+          <div class="stat-sub">Barpali & Dunguripali</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Classes</div>
+          <div class="stat-value" id="statClasses">15</div>
+          <div class="stat-sub">Pre Nursery to STD XII</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Houses</div>
+          <div class="stat-value" id="statHouses">4</div>
+          <div class="stat-sub">Atharv, Rig, Sam, Yajur</div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label>Location</label>
+          <select id="fLocation"><option value="">All</option></select>
+        </div>
+        <div class="filter-group">
+          <label>Class</label>
+          <select id="fClass"><option value="">All</option></select>
+        </div>
+        <div class="filter-group">
+          <label>Section</label>
+          <select id="fSection"><option value="">All</option></select>
+        </div>
+        <div class="filter-group">
+          <label>House</label>
+          <select id="fHouse"><option value="">All</option></select>
+        </div>
+        <button id="applyFilter">Apply Filters</button>
+        <button id="downloadExcel" class="download-btn">⬇ Download Excel</button>
+      </div>
+
+      <div class="section-title">
+        <h2>Student Records</h2>
+      </div>
+      <div class="table-wrap">
+        <table id="studentTable">
+          <thead>
+            <tr>
+              <th>Photo</th>
+              <th>Student Name</th>
+              <th>Location</th>
+              <th>Class</th>
+              <th>Section</th>
+              <th>House</th>
+              <th>Roll No.</th>
+              <th>Adm. No.</th>
+              <th>DOB</th>
+              <th>Father's Name</th>
+              <th>Mother's Name</th>
+              <th>Mobile</th>
+              <th>Address</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="editModal" class="modal hidden">
+  <div class="modal-content">
+    <h2>Edit Student</h2>
+    <form id="editForm" class="student-form">
+      <input type="hidden" id="editId">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Location *</label>
+          <select id="editLocation" required></select>
+        </div>
+        <div class="form-group">
+          <label>Class *</label>
+          <select id="editClass" required></select>
+        </div>
+        <div class="form-group">
+          <label>Section *</label>
+          <select id="editSection" required></select>
+        </div>
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" id="editFirstName" required>
+        </div>
+        <div class="form-group">
+          <label>Middle Name</label>
+          <input type="text" id="editMiddleName">
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" id="editLastName" required>
+        </div>
+        <div class="form-group">
+          <label>House *</label>
+          <select id="editHouse" required></select>
+        </div>
+        <div class="form-group">
+          <label>Roll Number *</label>
+          <input type="text" id="editRollNumber" required>
+        </div>
+        <div class="form-group">
+          <label>Admission Number *</label>
+          <input type="text" id="editAdmissionNumber" required>
+        </div>
+        <div class="form-group">
+          <label>Date of Birth *</label>
+          <input type="date" id="editDob" required>
+        </div>
+        <div class="form-group">
+          <label>Father's Name *</label>
+          <input type="text" id="editFatherName" required>
+        </div>
+        <div class="form-group">
+          <label>Mother's Name *</label>
+          <input type="text" id="editMotherName" required>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input type="tel" id="editMobileNumber" required>
+        </div>
+        <div class="form-group full-width">
+          <label>Address *</label>
+          <textarea id="editAddress" required></textarea>
+        </div>
+        <div class="form-group full-width">
+          <label>Photo (leave blank to keep existing)</label>
+          <input type="file" id="editPhoto" accept="image/*">
+          <img id="editPhotoPreview" class="photo-preview hidden">
+        </div>
+      </div>
+      <div id="editError" class="error-msg"></div>
+      <div class="form-actions">
+        <button type="button" id="cancelEdit" class="back-btn">Cancel</button>
+        <button type="submit">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>

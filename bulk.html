@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bulk Upload | ATITHI</title>
+<link rel="icon" href="/img/favicon.jpg" type="image/jpeg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img src="/img/logo.jpg" alt="ATITHI">
+      <span>ATITHI</span>
+    </div>
+    <div class="menu-label">Menu</div>
+    <div class="sidebar-link" id="goAdmin"><span class="icon">📊</span> Dashboard</div>
+    <div class="sidebar-link" id="goRegister"><span class="icon">📝</span> Add Student</div>
+    <div class="sidebar-link active"><span class="icon">📥</span> Bulk Upload</div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="brand">Bulk Upload Students</div>
+      <div class="topbar-right">
+        <button id="logoutBtn" class="link-btn">Logout</button>
+      </div>
+    </header>
+
+    <main class="wizard-wrap" style="max-width:1200px;">
+
+      <section id="stepUpload" class="wizard-step">
+        <div class="eyebrow">Step 1 of 3</div>
+        <h2>Upload Excel File</h2>
+        <div class="student-form">
+          <p style="color:var(--muted); font-size:14px; margin-bottom:16px;">
+            Download the template, fill in student details, then upload it here for verification before saving to the database.
+          </p>
+          <div class="form-actions" style="justify-content:flex-start; margin-top:0; margin-bottom:20px;">
+            <a href="/api/bulk-template" class="back-btn" style="text-decoration:none; display:inline-flex; align-items:center;">⬇ Download Template</a>
+          </div>
+          <div class="form-group full-width">
+            <label>Select Excel File (.xlsx) *</label>
+            <input type="file" id="bulkFile" accept=".xlsx,.xls">
+          </div>
+          <div class="form-group full-width">
+            <label>Student Photos ZIP (optional) — filenames must match the "Photo Filename" column</label>
+            <input type="file" id="bulkPhotosZip" accept=".zip">
+            <div id="photoZipStatus" style="font-size:12.5px; color:var(--muted); margin-top:6px;"></div>
+          </div>
+          <div id="uploadError" class="error-msg"></div>
+          <div class="form-actions">
+            <button type="button" id="validateBtn">Validate File</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="stepVerify" class="wizard-step hidden">
+        <div class="eyebrow">Step 2 of 3</div>
+        <h2>Verify &amp; Rectify Entries</h2>
+        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom:20px;">
+          <div class="stat-card">
+            <div class="stat-label">Total Rows</div>
+            <div class="stat-value" id="statRowsTotal">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Valid Rows</div>
+            <div class="stat-value" id="statRowsValid" style="color:var(--teal);">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Rows With Errors</div>
+            <div class="stat-value" id="statRowsError" style="color:#d92662;">0</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="verifyTable">
+            <thead>
+              <tr>
+                <th>Row</th>
+                <th>Status</th>
+                <th>Location</th>
+                <th>Class</th>
+                <th>Section</th>
+                <th>Name</th>
+                <th>House</th>
+                <th>Roll No.</th>
+                <th>Adm No.</th>
+                <th>DOB</th>
+                <th>Mobile</th>
+                <th>Photo</th>
+                <th>Errors</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="verifyTableBody"></tbody>
+          </table>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="back-btn" id="backToUpload">Back</button>
+          <button type="button" id="commitBtn">Upload Valid Rows to Database</button>
+        </div>
+      </section>
+
+      <section id="stepResult" class="wizard-step hidden">
+        <div class="eyebrow">Step 3 of 3</div>
+        <h2>Upload Complete</h2>
+        <div class="student-form">
+          <p id="resultSummary" style="font-size:15px; margin-bottom:16px;"></p>
+          <div id="resultFailedList"></div>
+          <div class="form-actions">
+            <button type="button" id="uploadAnotherBtn" class="back-btn">Upload Another File</button>
+            <button type="button" id="goToDashboardFromBulk">Go to Dashboard</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Row Edit Modal -->
+<div id="rowEditModal" class="modal hidden">
+  <div class="modal-content">
+    <h2>Fix Row Entry</h2>
+    <form id="rowEditForm" class="student-form">
+      <input type="hidden" id="rowEditIndex">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Location *</label>
+          <select id="rowLocation"></select>
+        </div>
+        <div class="form-group">
+          <label>Class *</label>
+          <select id="rowClass"></select>
+        </div>
+        <div class="form-group">
+          <label>Section *</label>
+          <select id="rowSection"></select>
+        </div>
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" id="rowFirstName">
+        </div>
+        <div class="form-group">
+          <label>Middle Name</label>
+          <input type="text" id="rowMiddleName">
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" id="rowLastName">
+        </div>
+        <div class="form-group">
+          <label>House</label>
+          <select id="rowHouse"></select>
+        </div>
+        <div class="form-group">
+          <label>Roll Number *</label>
+          <input type="text" id="rowRollNumber">
+        </div>
+        <div class="form-group">
+          <label>Admission Number *</label>
+          <input type="text" id="rowAdmissionNumber">
+        </div>
+        <div class="form-group">
+          <label>Date of Birth *</label>
+          <input type="date" id="rowDob">
+        </div>
+        <div class="form-group">
+          <label>Father's Name *</label>
+          <input type="text" id="rowFatherName">
+        </div>
+        <div class="form-group">
+          <label>Mother's Name *</label>
+          <input type="text" id="rowMotherName">
+        </div>
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input type="text" id="rowMobileNumber">
+        </div>
+        <div class="form-group full-width">
+          <label>Address *</label>
+          <textarea id="rowAddress"></textarea>
+        </div>
+      </div>
+      <div id="rowEditError" class="error-msg"></div>
+      <div class="form-actions">
+        <button type="button" id="cancelRowEdit" class="back-btn">Cancel</button>
+        <button type="submit">Save Row</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/bulk.js"></script>
+</body>
+</html>

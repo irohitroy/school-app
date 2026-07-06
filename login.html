@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | ATITHI School System</title>
+<link rel="icon" href="/img/favicon.jpg" type="image/jpeg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="center-page">
+  <div class="card login-card">
+    <div class="login-logo"><img src="/img/logo.jpg" alt="ATITHI"></div>
+    <div class="eyebrow" style="text-align:center;">School Student System</div>
+    <h1>Welcome back</h1>
+    <p class="subtitle">Sign in to manage student records</p>
+    <form id="loginForm">
+      <label>Username</label>
+      <input type="text" id="username" required>
+      <label>Password</label>
+      <input type="password" id="password" required>
+      <div id="loginError" class="error-msg"></div>
+      <button type="submit">Login</button>
+    </form>
+    <p class="hint">Default: admin / admin123</p>
+  </div>
+<script>
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const errBox = document.getElementById("loginError");
+  errBox.textContent = "";
+  try {
+    const res = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password })
+    });
+    const data = await res.json();
+    if (!res.ok) { errBox.textContent = data.error || "Login failed"; return; }
+    if (data.role === "admin") window.location.href = "/admin";
+    else window.location.href = "/register";
+  } catch (err) {
+    errBox.textContent = "Network error. Please try again.";
+  }
+});
+</script>
+</body>
+</html>

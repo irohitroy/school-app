@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Registration | ATITHI</title>
+<link rel="icon" href="/img/favicon.jpg" type="image/jpeg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img src="/img/logo.jpg" alt="ATITHI">
+      <span>ATITHI</span>
+    </div>
+    <div class="menu-label">Menu</div>
+    <div class="sidebar-link active"><span class="icon">📝</span> Registration</div>
+    <div class="sidebar-link" id="goAdmin"><span class="icon">📊</span> Dashboard</div>
+    <div class="sidebar-link" id="goBulk"><span class="icon">📥</span> Bulk Upload</div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="brand">Student Registration</div>
+      <div class="topbar-right">
+        <button id="logoutBtn" class="link-btn">Logout</button>
+      </div>
+    </header>
+
+    <main class="wizard-wrap">
+
+      <section id="stepLocation" class="wizard-step">
+        <div class="eyebrow">Step 1 of 4</div>
+        <h2>Select Location</h2>
+        <div id="locationOptions" class="option-grid"></div>
+      </section>
+
+      <section id="stepClass" class="wizard-step hidden">
+        <div class="eyebrow">Step 2 of 4</div>
+        <h2>Select Class <span class="breadcrumb" id="bcLocation"></span></h2>
+        <div id="classOptions" class="option-grid"></div>
+        <button class="back-btn" data-back="stepLocation">Back</button>
+      </section>
+
+      <section id="stepSection" class="wizard-step hidden">
+        <div class="eyebrow">Step 3 of 4</div>
+        <h2>Select Section <span class="breadcrumb" id="bcClass"></span></h2>
+        <div id="sectionOptions" class="option-grid"></div>
+        <button class="back-btn" data-back="stepClass">Back</button>
+      </section>
+
+      <section id="stepForm" class="wizard-step hidden">
+        <div class="eyebrow">Step 4 of 4</div>
+        <h2>Student Details <span class="breadcrumb" id="bcSection"></span></h2>
+        <form id="studentForm" class="student-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" id="firstName" required>
+            </div>
+            <div class="form-group">
+              <label>Middle Name</label>
+              <input type="text" id="middleName">
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" id="lastName" required>
+            </div>
+            <div class="form-group">
+              <label>House *</label>
+              <select id="house" required>
+                <option value="">Select House</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Roll Number *</label>
+              <input type="text" id="rollNumber" required>
+            </div>
+            <div class="form-group">
+              <label>Admission Number *</label>
+              <input type="text" id="admissionNumber" required>
+            </div>
+            <div class="form-group">
+              <label>Date of Birth *</label>
+              <input type="date" id="dob" required>
+            </div>
+            <div class="form-group">
+              <label>Father's Name *</label>
+              <input type="text" id="fatherName" required>
+            </div>
+            <div class="form-group">
+              <label>Mother's Name *</label>
+              <input type="text" id="motherName" required>
+            </div>
+            <div class="form-group">
+              <label>Mobile Number *</label>
+              <input type="tel" id="mobileNumber" required pattern="[0-9]{10,15}">
+            </div>
+            <div class="form-group full-width">
+              <label>Address *</label>
+              <textarea id="address" required></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label>Student Photo *</label>
+              <input type="file" id="photo" accept="image/*" capture="environment" required>
+              <img id="photoPreview" class="photo-preview hidden">
+            </div>
+          </div>
+          <div id="formError" class="error-msg"></div>
+          <div id="formSuccess" class="success-msg"></div>
+          <div class="form-actions">
+            <button type="button" class="back-btn" data-back="stepSection">Back</button>
+            <button type="submit">Submit</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="stepDone" class="wizard-step hidden">
+        <div class="eyebrow">Student Registered</div>
+        <h2>What would you like to do next? <span class="breadcrumb" id="bcDone"></span></h2>
+        <div class="option-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+          <div class="option-card" id="addAnotherBtn">➕ Add Another Student<br><span style="font-size:12px;font-weight:500;color:var(--muted);">Same location, class &amp; section</span></div>
+          <div class="option-card" id="changeSelectionBtn">🔄 Change Location / Class / Section</div>
+          <div class="option-card" id="goToDashboardBtn">📊 Go to Main Dashboard</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+<script src="/js/register.js"></script>
+</body>
+</html>
